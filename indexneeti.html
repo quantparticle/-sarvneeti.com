@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IndexNeeti | Index Research by Sarvneeti</title>
+    <link rel="icon" type="image/png" href="/fevicon.png?v=5" />
+    <link rel="shortcut icon" type="image/png" href="/fevicon.png?v=5" />
+    <link rel="apple-touch-icon" href="/fevicon.png?v=5" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="IndexNeeti | Index Research by Sarvneeti" />
+    <meta property="og:description" content="IndexNeeti offers index research, market context and process-led learning for Nifty, Bank Nifty and Sensex." />
+    <meta name="description" content="Trade Index with Proper Neeti. Practical index trading community with live market analysis, setup alerts, disciplined strategies, and research-led index education for Nifty 50, Bank Nifty, and Sensex." />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --color-bg: #ffffff;
+            --color-surface: #ffffff;
+            --color-border: #d8e9ec;
+            --color-text: #123b48;
+            --color-muted: #6c8992;
+            --color-primary: #1997a6;
+            --color-primary-dark: #126479;
+            --color-primary-light: #e4f6f7;
+            --color-blue: #126479;
+            --color-blue-light: #e9f6f7;
+            --color-amber: #dc8763;
+            --color-violet: #4e8495;
+            --font-body: 'Satoshi', system-ui, sans-serif;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.12);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #dfecee; }
+        ::-webkit-scrollbar-thumb { background: #91aab1; border-radius: 6px; }
+
+        .card {
+            background: #fff;
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #126479 0%, #1997a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.from-left { transform: translateX(-42px); }
+        .reveal.from-right { transform: translateX(42px); }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.16s; }
+        .delay-3 { transition-delay: 0.24s; }
+        .delay-4 { transition-delay: 0.32s; }
+        .delay-5 { transition-delay: 0.40s; }
+        .delay-6 { transition-delay: 0.48s; }
+
+        .section-alt { background: #f6fbfc; }
+
+        .nav-link {
+            color: #315c68;
+            font-weight: 700;
+            font-size: 0.94rem;
+            transition: color 0.2s ease;
+            text-decoration: none;
+        }
+        .nav-link:hover { color: var(--color-primary); }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #1997a6, #52bfc6);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 14px 28px;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 10px 26px rgba(5, 150, 105, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(5, 150, 105, 0.35);
+            opacity: 0.98;
+        }
+
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #126479;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 14px 6px;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .secondary-btn:hover {
+            color: #105a70;
+            transform: translateX(2px);
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(90px);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .service-card,
+        .why-card,
+        .pricing-card,
+        .mini-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .service-card:hover,
+        .why-card:hover,
+        .pricing-card:hover,
+        .mini-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
+            border-color: rgba(5, 150, 105, 0.18);
+        }
+
+        .service-card::before,
+        .why-card::before,
+        .pricing-card::before,
+        .mini-card::before {
+            content: "";
+            position: absolute;
+            inset: -120% auto auto -50%;
+            width: 180px;
+            height: 300%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: rotate(20deg);
+            transition: transform 0.9s ease;
+            pointer-events: none;
+        }
+        .service-card:hover::before,
+        .why-card:hover::before,
+        .pricing-card:hover::before,
+        .mini-card:hover::before {
+            transform: translateX(620px) rotate(20deg);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes iconBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .icon-bob { animation: iconBob 3.6s ease-in-out infinite; }
+
+        @keyframes pulseDot {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0px) rotate(-0.9deg); }
+            50% { transform: translateY(-10px) rotate(0.9deg); }
+        }
+
+        @keyframes pillFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .phone-float { animation: phoneFloat 7s ease-in-out infinite; }
+        .pill-float-1 { animation: pillFloat 5.5s ease-in-out infinite; }
+        .pill-float-2 { animation: pillFloat 6.1s ease-in-out infinite 0.8s; }
+        .pill-float-3 { animation: pillFloat 4.8s ease-in-out infinite 0.35s; }
+
+        .phone-glow {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(5, 150, 105, 0.14) 0%, transparent 72%);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .chat-phone {
+            width: 330px;
+            height: 580px;
+            background: #fff;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.16), 0 6px 20px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin: 0 auto;
+            z-index: 4;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #126479 0%, #1997a6 100%);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.26);
+        }
+
+        .chat-body {
+            flex: 1;
+            overflow: hidden;
+            background: #eef8f9;
+            position: relative;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        .chat-input-bar {
+            background: #edf5f6;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            border-top: 1px solid #d8e9ec;
+        }
+
+        .chat-input-fake {
+            flex: 1;
+            background: #fff;
+            border-radius: 24px;
+            padding: 9px 14px;
+            font-size: 13px;
+            color: #6c8992;
+            border: 1px solid #d8e9ec;
+        }
+
+        .msg {
+            max-width: 90%;
+            border-radius: 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            position: relative;
+            opacity: 0;
+            transform: translateY(12px) scale(0.97);
+            transition: opacity 0.4s cubic-bezier(0.34,1.56,0.64,1), transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            will-change: opacity, transform;
+        }
+        .msg.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .msg-in {
+            background: #fff;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            padding: 11px 13px;
+            border: 1px solid #d8e9ec;
+            color: #234f5d;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .msg-out {
+            background: linear-gradient(135deg, #daf2f3 0%, #c5e9eb 100%);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            padding: 11px 13px;
+            color: #234f5d;
+            border: 1px solid #a9dfe1;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .typing-bubble {
+            background: #fff;
+            border-radius: 14px;
+            border-bottom-left-radius: 4px;
+            padding: 12px 16px;
+            align-self: flex-start;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            border: 1px solid #d8e9ec;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .typing-bubble.visible { opacity: 1; transform: none; }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            background: #91aab1;
+            border-radius: 50%;
+            animation: typeBounce 1.4s ease-in-out infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typeBounce {
+            0%,80%,100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: #6c8992;
+            margin-top: 5px;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 3px;
+        }
+
+        .trade-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .badge-live { background: #e9f6f7; color: #126479; }
+        .badge-note { background: #dcfce7; color: #126479; }
+        .badge-risk { background: #fff0df; color: #ad6d4a; }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #70d5ce;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .live-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: #70d5ce;
+            animation: pulseDot 1.6s ease-out infinite;
+        }
+
+        .stat-pill {
+            position: absolute;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            padding: 11px 14px;
+            font-size: 12px;
+            color: #234f5d;
+            white-space: nowrap;
+            z-index: 8;
+        }
+
+        .ticker-card {
+            background: linear-gradient(180deg, #ffffff, #f6fbfc);
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-popular {
+            background: linear-gradient(160deg, #effafa 0%, #eaf6f8 100%);
+            border: 2px solid #1997a6;
+            box-shadow: 0 24px 60px rgba(5, 150, 105, 0.14);
+        }
+
+        .faq-item {
+            background: #fff;
+            border: 1px solid #d8e9ec;
+            border-radius: 18px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 20px 22px;
+            font-weight: 800;
+            color: #123b48;
+            position: relative;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 22px;
+            top: 22px;
+            color: #1997a6;
+            transition: transform 0.2s ease;
+        }
+        .faq-item[open] summary::after { transform: rotate(180deg); }
+        .faq-body {
+            padding: 0 22px 20px;
+            color: #6c8992;
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+        .footer-link {
+            color: #6c8992;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-link:hover { color: #1997a6; }
+
+        @media (max-width: 1024px) {
+            .stat-pill {
+                transform: scale(0.95);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chat-phone {
+                width: 295px;
+                height: 535px;
+            }
+
+            .phone-glow {
+                width: 300px;
+                height: 300px;
+            }
+
+            .stat-pill {
+                display: none;
+            }
+
+            .hero-pad {
+                padding-top: 3.5rem;
+                padding-bottom: 4.5rem;
+            }
+
+            .mobile-menu-panel {
+                display: none;
+            }
+
+            .mobile-menu-panel.open {
+                display: block;
+            }
+        }
+
+
+        /* =============================================
+           SARVNEETI THEME SKIN FOR INDEXNEETI
+           Original sections, pricing and animations remain.
+        ============================================== */
+        :root {
+            --color-bg:#ffffff;
+            --color-text:#123b48;
+            --color-muted:#617d87;
+            --color-primary:#1997a6;
+            --color-primary-dark:#126479;
+            --color-primary-light:#e9f6f7;
+            --color-border:#d8e9ec;
+            --shadow-md:0 12px 36px rgba(18,59,72,.075);
+            --shadow-lg:0 28px 75px rgba(18,59,72,.13);
+        }
+        body { background:#fff; color:#123b48; }
+        body > header {
+            position:sticky;
+            top:10px;
+            width:calc(100% - 28px);
+            max-width:1450px;
+            margin:12px auto 0;
+            border:1px solid #d8e9ec;
+            border-radius:27px;
+            background:rgba(255,255,255,.97);
+            box-shadow:0 15px 50px rgba(24,94,107,.11);
+            overflow:visible;
+            z-index:50;
+        }
+        body > header .nav-link { color:#315b66; font-size:13px; font-weight:800; }
+        body > header .nav-link:hover {color:#1997a6}
+        body > header img[src="/logo.png"] {width:auto;max-width:185px;object-fit:contain}
+        body .cta-btn {
+            background:linear-gradient(110deg,#fc624e,#f17e6c);
+            box-shadow:0 10px 26px rgba(252,98,78,.19);
+            color:white;
+        }
+        body .cta-btn:hover {
+            box-shadow:0 14px 34px rgba(252,98,78,.28);
+            color:#fff;
+        }
+        .text-gradient {
+            background:linear-gradient(110deg,#126479,#1997a6 46%,#52bfb9 70%,#fc624e 100%);
+            background-size:220% 100%;
+            -webkit-background-clip:text;
+            background-clip:text;
+            -webkit-text-fill-color:transparent;
+            animation:indexThemeFlow 6s linear infinite;
+        }
+        @keyframes indexThemeFlow {to {background-position:220% 0}}
+        body .secondary-btn {color:#126479}
+        body .secondary-btn:hover {color:#fc624e}
+        body .text-emerald-600,body .text-emerald-500,body .text-emerald-800,
+        body .text-green-600,body .text-sky-500 {color:#1997a6}
+        body .text-blue-600,body .text-blue-800,body .text-sky-700 {color:#126479}
+        body .bg-emerald-50,body .bg-emerald-100 {background-color:#e9f6f7}
+        body .bg-green-50,body .bg-green-100 {background-color:#e9f6f7}
+        body .border-emerald-100 {border-color:#cae6e8}
+        body .bg-sky-50 {background-color:#f0f9fa}
+        body .text-slate-900 {color:#123b48}
+        body .text-slate-700 {color:#456a76}
+        body .text-slate-600 {color:#617d87}
+        body .text-slate-500 {color:#708a92}
+        body .bg-slate-900 {background-color:#123b48}
+        body .border-slate-200,body .border-slate-300 {border-color:#d8e9ec}
+        .chat-header {background:linear-gradient(125deg,#126479,#1997a6)}
+        .chat-body {background:#eaf6f7}
+        .msg-out {background:linear-gradient(135deg,#daf4f4,#c7eef0);border-color:#a9dadf}
+        .chat-input-bar {background:#edf5f6;border-color:#d8e9ec}
+        .live-dot,.live-dot::after {background:#52c8c0}
+        .pricing-popular {
+            background:linear-gradient(155deg,#e7f6f7,#fff6f1);
+            border:2px solid #1997a6;
+            box-shadow:0 24px 60px rgba(25,151,166,.14);
+        }
+        .pricing-card,.service-card,.why-card,.mini-card {
+            border-color:#d8e9ec;
+            border-radius:24px;
+        }
+        .glow-orb {opacity:.48}
+        .phone-glow {background:radial-gradient(circle,rgba(25,151,166,.16),transparent 73%)}
+        .hero-visual-caption {
+            position:absolute;left:50%;bottom:1px;transform:translateX(-50%);
+            white-space:nowrap;text-align:center;color:#6d8992;
+            font-size:10px;letter-spacing:.03em;
+        }
+        .faq-item{border-color:#d8e9ec}
+        .faq-item summary{color:#123b48}
+        .faq-item[open]{border-color:#a3d4d8;background:#f4fbfc}
+        .faq-item summary::after{color:#1997a6}
+        body #joinSubmitBtn {
+            background-image:linear-gradient(115deg,#fc624e,#eb8370);
+            box-shadow:0 8px 26px rgba(252,98,78,.2);
+        }
+        body #joinName:focus,body #joinPhone:focus {
+            border-color:#1997a6;--tw-ring-color:rgba(25,151,166,.14);
+        }
+        footer#contact {
+            background:#103745;
+            color:#e7f5f6;
+            border-top-color:#255362;
+        }
+        footer#contact h3 {color:#f1ffff !important}
+        footer#contact p,footer#contact li {color:#bfd5dc}
+        footer#contact > .max-w-7xl > .grid p {color:#bfd5dc !important}
+        footer#contact .footer-link {color:#c8dfe4}
+        footer#contact .footer-link:hover {color:#8fe4e2}
+        footer#contact .index-copyright {color:#bfd5dc !important;border-color:rgba(255,255,255,.17) !important}
+        footer#contact .footer-brand-badge {
+            display:inline-flex;align-items:center;
+            background:#fff;border-radius:12px;padding:8px 13px;
+            margin-bottom:17px;
+        }
+        footer#contact .footer-brand-badge img {margin-bottom:0;max-width:170px}
+        footer#contact .reg-legal {background:#f5fafb !important;color:#617d87 !important}
+        footer#contact .reg-legal p {color:#617d87}
+        footer#contact .reg-legal p strong {color:#123b48}
+        footer#contact > div > div:last-child {border-color:rgba(255,255,255,.17)}
+        #disclaimer .card {border-color:#d8e9ec}
+        /* Original Tailwind gradients adjusted with stronger selectors. */
+        #home > .absolute.inset-0 {background:linear-gradient(115deg,#eff9fa,#fff 58%,#fff4ee)}
+        #pricing,#why-us,#faq {background-color:#f4fafb}
+        @media (max-width:1080px) {
+            body > header nav {gap:16px}
+        }
+        @media (max-width:768px) {
+            body > header {top:8px;width:calc(100% - 18px);margin:8px auto 0;border-radius:20px}
+            body > header img[src="/logo.png"] {max-width:145px;height:auto;max-height:48px}
+            .hero-visual-caption {bottom:2px;font-size:9px}
+        }
+        @media (max-width:390px) {
+            .hero-visual-caption{font-size:8px;white-space:normal;width:100%}
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .msg{opacity:1;transform:none}
+        }
+    </style>
+</head>
+<body>
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-5 md:px-6 h-[80px] flex items-center justify-between">
+            <a href="/" target="_self" class="flex items-center gap-3">
+                <img
+                    src="/logo.png"
+                    alt="Sarvneeti logo"
+                    class="h-12 md:h-14 w-auto rounded-xl"
+                />
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#services" target="_self" class="nav-link">Services</a>
+                <a href="#pricing" target="_self" class="nav-link">Pricing</a>
+                <a href="https://agreement.sarvneeti.com/" target="_blank" rel="noopener noreferrer" class="nav-link">User Consent</a>
+                <a href="#about" target="_self" class="nav-link">About Us</a>
+                <a href="/contact" target="_self" class="cta-btn !py-3 !px-5">Contact Us</a>
+            </nav>
+
+            <button id="menuToggle" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-slate-700 bg-white shadow-sm">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu-panel md:hidden border-t border-slate-200 bg-white">
+            <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-4">
+                <a href="#services" target="_self" class="nav-link mobile-nav-link">Services</a>
+                <a href="#pricing" target="_self" class="nav-link mobile-nav-link">Pricing</a>
+                <a href="https://agreement.sarvneeti.com/" target="_blank" rel="noopener noreferrer" class="nav-link mobile-nav-link">User Consent</a>
+                <a href="#about" target="_self" class="nav-link mobile-nav-link">About Us</a>
+                <a href="#pricing" target="_self" class="cta-btn w-full">Join Us</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+    <section id="home" class="relative overflow-hidden hero-pad pt-16 pb-24">
+        <div class="absolute inset-0 bg-gradient-to-br from-sky-50 via-white to-emerald-50"></div>
+        <div class="glow-orb -top-28 -right-20 w-[520px] h-[520px] bg-emerald-100"></div>
+        <div class="glow-orb -bottom-24 -left-16 w-[420px] h-[420px] bg-blue-100"></div>
+
+        <div class="max-w-7xl mx-auto px-5 md:px-6 grid md:grid-cols-2 gap-14 items-center relative z-10">
+            <div class="reveal from-left">
+                <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-xs font-extrabold text-emerald-800 px-4 py-2 mb-5 border border-emerald-100">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    INDEXNEETI BY SARVNEETI • SEBI REGISTERED RA
+                </div>
+
+                <h1 style="font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.08;color:#123b48;margin-bottom:1.2rem;">
+                    Invest with <span style="color:#1997a6;">Neeti</span><br />
+                    <span class="text-gradient">(Plan), Grow with Clarity.</span>
+                </h1>
+
+                <p style="font-size:1.05rem;color:#607d87;line-height:1.8;max-width:620px;margin-bottom:1.5rem;">
+                    Trade Index with Proper Neeti with IndexNeeti. Join India’s practical index trading community for market analysis, setup alerts, disciplined strategies, and real-time educational context for Nifty 50, Bank Nifty, and Sensex.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                    <div class="flex items-center gap-2 text-sm text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        Daily index setup alerts
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+                        <i class="fa-brands fa-telegram text-sky-500"></i>
+                        Practical Telegram market community
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-slate-700 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm">
+                        <i class="fa-solid fa-scale-balanced text-blue-600"></i>
+                        Process over hype
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#pricing" target="_self" class="cta-btn">
+                        Join Us
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                    <a href="#services" target="_self" class="secondary-btn">
+                        Explore Services
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="reveal from-right flex justify-center items-center" style="position:relative;min-height:580px;">
+                <div class="phone-glow"></div>
+
+                <div class="stat-pill pill-float-1" style="top:26px;right:-10px;">
+                    <div class="flex items-center gap-2">
+                        <span class="live-dot"></span>
+                        <div>
+                            <div style="font-weight:800;font-size:12px;">Index Research Desk</div>
+                            <div style="font-size:10px;color:#7b939a;">During Market Hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-pill pill-float-2" style="bottom:62px;right:-18px;">
+                    <div class="flex items-center gap-2">
+                        <div style="width:30px;height:30px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:13px;color:#1997a6;">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:12px;color:#126479;">Risk-First Plans</div>
+                            <div style="font-size:10px;color:#7b939a;">SL and position sizing</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-pill pill-float-3" style="bottom:170px;left:-16px;">
+                    <div class="flex items-center gap-2">
+                        <div style="width:30px;height:30px;border-radius:50%;background:#e9f6f7;display:flex;align-items:center;justify-content:center;font-size:13px;color:#126479;">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight:800;font-size:12px;">SEBI Reg. RA</div>
+                            <div style="font-size:10px;color:#7b939a;">INH000016533</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-phone phone-float" aria-label="Illustrative IndexNeeti research message animation">
+                    <div class="chat-header">
+                        <div class="chat-avatar"><i class="fa-solid fa-chart-line"></i></div>
+                        <div>
+                            <div style="font-weight:800;font-size:13px;color:#fff;">IndexNeeti Live Desk</div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.82);display:flex;align-items:center;gap:4px;">
+                                <div class="live-dot" style="width:6px;height:6px;"></div>
+                                Illustrative · SEBI Registered RA
+                            </div>
+                        </div>
+                        <div style="margin-left:auto;display:flex;gap:12px;color:rgba(255,255,255,0.7);font-size:14px;">
+                            <i class="fa-solid fa-bell"></i>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+                    </div>
+
+                    <div class="chat-body" id="chatBody">
+                        <div class="chat-messages" id="chatMessages"></div>
+                    </div>
+
+                    <div class="chat-input-bar">
+                        <div class="chat-input-fake">Market note...</div>
+                        <div style="width:36px;height:36px;border-radius:50%;background:#1997a6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="hero-visual-caption">Illustrative research messages — not live market data or trade advice.</p>
+        </div>
+    </section>
+
+    <section class="py-8 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-5 md:px-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="ticker-card p-5 reveal delay-1 flex items-center justify-between">
+                <div>
+                    <div style="font-weight:800;font-size:1rem;color:#123b48;">Nifty 50</div>
+                    <div style="font-size:12px;color:#6c8992;margin-top:3px;">Sets the tone for the broader market</div>
+                </div>
+                <div style="font-weight:900;font-size:1.15rem;color:#1997a6;">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+            </div>
+
+            <div class="ticker-card p-5 reveal delay-2 flex items-center justify-between">
+                <div>
+                    <div style="font-weight:800;font-size:1rem;color:#123b48;">Bank Nifty</div>
+                    <div style="font-size:12px;color:#6c8992;margin-top:3px;">Fast-moving index with strong intraday range</div>
+                </div>
+                <div style="font-weight:900;font-size:1.15rem;color:#126479;">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+            </div>
+
+            <div class="ticker-card p-5 reveal delay-3 flex items-center justify-between">
+                <div>
+                    <div style="font-weight:800;font-size:1rem;color:#123b48;">Sensex</div>
+                    <div style="font-size:12px;color:#6c8992;margin-top:3px;">Tracks broader institutional and global sentiment</div>
+                </div>
+                <div style="font-weight:900;font-size:1.15rem;color:#dc8763;">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 relative overflow-hidden">
+        <div class="glow-orb top-14 left-10 w-[280px] h-[280px] bg-emerald-100/70"></div>
+        <div class="max-w-7xl mx-auto px-5 md:px-6 relative z-10">
+            <div class="text-center mb-14 reveal">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#1997a6;margin-bottom:8px;">Our Services</div>
+                <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;color:#123b48;">What You’ll Get With Us</h2>
+                <p style="color:#6c8992;margin-top:12px;max-width:650px;margin-left:auto;margin-right:auto;font-size:0.98rem;">
+                    Every trading day, we break down index structure into simple, actionable, and disciplined market context.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+                <div class="card service-card p-8 reveal from-left">
+                    <div class="icon-box icon-bob mb-5" style="background:#e9f6f7;color:#126479;">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.08rem;color:#123b48;margin-bottom:12px;">Daily Market Brief</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;line-height:1.8;">
+                        Key levels for Nifty, Bank Nifty, and Sensex before market opens, with important zones, trend bias, and context for the day.
+                    </p>
+                </div>
+
+                <div class="card service-card p-8 reveal delay-1">
+                    <div class="icon-box icon-bob mb-5" style="background:#e4f6f7;color:#1997a6;">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.08rem;color:#123b48;margin-bottom:12px;">Live Setups</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;line-height:1.8;">
+                        Price action and technical setups shared as they form during market hours, with entry logic, invalidation, and risk clarity.
+                    </p>
+                </div>
+
+                <div class="card service-card p-8 reveal from-right delay-2">
+                    <div class="icon-box icon-bob mb-5" style="background:#fff0df;color:#dc8763;">
+                        <i class="fa-solid fa-shield"></i>
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.08rem;color:#123b48;margin-bottom:12px;">Options Hedging Ideas</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;line-height:1.8;">
+                        Practical hedging approaches to help protect capital during high VIX sessions and volatile expiry environments.
+                    </p>
+                </div>
+
+                <div class="card service-card p-8 reveal from-left delay-3">
+                    <div class="icon-box icon-bob mb-5" style="background:#eef5fa;color:#4e8495;">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.08rem;color:#123b48;margin-bottom:12px;">End of Day Analysis</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;line-height:1.8;">
+                        A clean review of what worked, what failed, and what market behaviour teaches for the next trading session.
+                    </p>
+                </div>
+
+                <div class="card service-card p-8 reveal delay-4">
+                    <div class="icon-box icon-bob mb-5" style="background:#e2f5f6;color:#52bfc6;">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.08rem;color:#123b48;margin-bottom:12px;">Weekly Webinar Links</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;line-height:1.8;">
+                        Deep dives on algo trading, backtesting, systematic strategies, and process-driven execution on index markets.
+                    </p>
+                </div>
+
+                <div class="card service-card p-8 reveal from-right delay-5">
+                    <div class="icon-box icon-bob mb-5" style="background:#fff0e9;color:#e46351;">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.08rem;color:#123b48;margin-bottom:12px;">Psychology & Discipline</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;line-height:1.8;">
+                        Guidance on staying patient, respecting stop-loss, and avoiding emotional decisions when volatility spikes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us" class="py-24 section-alt relative overflow-hidden">
+        <div class="glow-orb bottom-0 right-0 w-[340px] h-[340px] bg-blue-100/70"></div>
+        <div class="max-w-7xl mx-auto px-5 md:px-6 relative z-10">
+            <div class="text-center mb-14 reveal">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#126479;margin-bottom:8px;">Why Choose Us</div>
+                <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;color:#123b48;">Built for Disciplined Index Traders</h2>
+                <p style="color:#6c8992;margin-top:12px;max-width:760px;margin-left:auto;margin-right:auto;font-size:0.98rem;">
+                    Built by traders with 15+ years in Indian markets, we focus on structure, risk, and psychology instead of hype and random predictions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card why-card p-7 reveal delay-1">
+                    <div class="icon-box mb-4" style="background:#e9f6f7;color:#126479;"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3 style="font-weight:900;font-size:1.02rem;color:#123b48;margin-bottom:10px;">Structure First</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;">Clear levels and zones for better entries, exits, and invalidation planning.</p>
+                </div>
+
+                <div class="card why-card p-7 reveal delay-2">
+                    <div class="icon-box mb-4" style="background:#e4f6f7;color:#1997a6;"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3 style="font-weight:900;font-size:1.02rem;color:#123b48;margin-bottom:10px;">Risk Managed</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;">Position sizing and stop-loss thinking so one trade does not wipe your account.</p>
+                </div>
+
+                <div class="card why-card p-7 reveal delay-3">
+                    <div class="icon-box mb-4" style="background:#fff0df;color:#dc8763;"><i class="fa-solid fa-brain"></i></div>
+                    <h3 style="font-weight:900;font-size:1.02rem;color:#123b48;margin-bottom:10px;">Psychology Focus</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;">Stay disciplined in fast moves, high VIX sessions, and expiry day pressure.</p>
+                </div>
+
+                <div class="card why-card p-7 reveal delay-4">
+                    <div class="icon-box mb-4" style="background:#eef5fa;color:#4e8495;"><i class="fa-solid fa-book-open"></i></div>
+                    <h3 style="font-weight:900;font-size:1.02rem;color:#123b48;margin-bottom:10px;">Education + Context</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;">This is not tips. This is education combined with real-time market understanding.</p>
+                </div>
+
+                <div class="card why-card p-7 reveal delay-5">
+                    <div class="icon-box mb-4" style="background:#e2f5f6;color:#52bfc6;"><i class="fa-solid fa-robot"></i></div>
+                    <h3 style="font-weight:900;font-size:1.02rem;color:#123b48;margin-bottom:10px;">Algo Curious Friendly</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;">Useful for traders exploring systematic, backtested, and process-led index execution.</p>
+                </div>
+
+                <div class="card why-card p-7 reveal delay-6">
+                    <div class="icon-box mb-4" style="background:#fff0e9;color:#e46351;"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3 style="font-weight:900;font-size:1.02rem;color:#123b48;margin-bottom:10px;">No Hype Promise</h3>
+                    <p style="font-size:0.93rem;color:#6c8992;">Not for guaranteed-profit seekers. We teach process, not predictions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card mini-card p-8 reveal from-left">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-xs font-extrabold text-emerald-800 px-4 py-2 mb-5 border border-emerald-100">
+                        <i class="fa-solid fa-users"></i>
+                        Who This Is For
+                    </div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;color:#607d87;font-size:0.97rem;">
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Active traders trading Nifty or Bank Nifty options/futures daily.</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Swing traders holding Sensex or Nifty positions for 2 to 10 days.</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Beginners who want to learn index trading without random tip chasing.</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Algo curious traders exploring systematic and backtested index strategies.</li>
+                    </ul>
+                </div>
+
+                <div class="card mini-card p-8 reveal from-right">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-blue-50 text-xs font-extrabold text-blue-800 px-4 py-2 mb-5 border border-blue-100">
+                        <i class="fa-solid fa-wave-square"></i>
+                        Why Indices + Why Now
+                    </div>
+                    <p style="font-size:0.97rem;color:#607d87;line-height:1.9;margin-bottom:10px;">
+                        Bank Nifty can move 300 to 500 points in a day. Nifty 50 often sets the tone for the full market, while Sensex reflects broader sentiment and global reaction.
+                    </p>
+                    <p style="font-size:0.97rem;color:#607d87;line-height:1.9;">
+                        If you can read indices well, you can read structure, momentum, support/resistance, and options behaviour more effectively across many stocks too.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="py-24 section-alt">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="text-center mb-14 reveal">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#1997a6;margin-bottom:8px;">Pricing Plans</div>
+                <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;color:#123b48;">Choose Your IndexNeeti Plan</h2>
+                <p style="color:#6c8992;margin-top:12px;font-size:0.98rem;max-width:640px;margin-left:auto;margin-right:auto;">
+                    Flexible plans for traders who want structured index coverage, disciplined execution, and practical learning.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7">
+                
+                <!-- Monthly Plan -->
+                <div class="card pricing-card p-8 reveal from-left">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 style="font-weight:900;font-size:1.18rem;color:#123b48;">Monthly Plan</h3>
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">30 Days</span>
+                    </div>
+                    
+                    <div style="font-size:2.4rem;font-weight:900;color:#123b48;margin-bottom:16px;">₹2,999</div>
+
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.92rem;color:#607d87;border-top:1px solid rgba(226,232,240,0.6);padding-top:18px;margin-bottom:24px;">
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Up to 3 Research Trade Setups Daily</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>All Index Coverage (Nifty, BankNifty, Sensex)</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Expiry Strategy Planning</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Volatility-Based Opportunities</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Live Market Observation</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Priority Dedicated Support</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Trading Psychology Insights</li>
+                    </ul>
+                    
+                    <a href="https://www.earlycaves.com/tg/6a7d85bbbce9a96e6803e20f" target="_blank" class="cta-btn w-full">
+                        Join Us <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Quarterly Plan -->
+                <div class="pricing-card pricing-popular p-8 pt-14 reveal delay-1">
+                    <div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1997a6,#52bfc6);color:#fff;padding:6px 18px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0.06em;box-shadow:0 6px 14px rgba(5,150,105,0.28);z-index:2;">
+                        MOST POPULAR
+                    </div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 style="font-weight:900;font-size:1.18rem;color:#123b48;">Quarterly Plan</h3>
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">90 Days</span>
+                    </div>
+                    <div style="font-size:2.4rem;font-weight:900;color:#123b48;margin-bottom:16px;">₹6,999</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.92rem;color:#315c68;border-top:1px solid #bfe3e4;padding-top:18px;margin-bottom:24px;">
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Up to 3 Research Trade Setups Daily</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>All Index Coverage (Nifty, BankNifty, Sensex)</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Expiry Strategy Planning</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Volatility-Based Opportunities</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Live Market Observation</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Priority Dedicated Support</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Trading Psychology Insights</li>
+                    </ul>
+                    
+                    <a href="https://www.earlycaves.com/tg/6a7d85bbbce9a96e6803e20f" target="_blank" class="cta-btn w-full">
+                        Join Us <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Half Yearly Plan -->
+                <div class="card pricing-card p-8 reveal delay-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 style="font-weight:900;font-size:1.18rem;color:#123b48;">Half Yearly</h3>
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">180 Days</span>
+                    </div>
+                    <div style="font-size:2.4rem;font-weight:900;color:#123b48;margin-bottom:16px;">₹11,999</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.92rem;color:#607d87;border-top:1px solid #d8e9ec;padding-top:18px;margin-bottom:24px;">
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Up to 3 Research Trade Setups Daily</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>All Index Coverage (Nifty, BankNifty, Sensex)</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Expiry Strategy Planning</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Volatility-Based Opportunities</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Live Market Observation</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Priority Dedicated Support</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Trading Psychology Insights</li>
+                    </ul>
+                    
+                    <a href="https://www.earlycaves.com/tg/6a7d85bbbce9a96e6803e20f" target="_blank" class="cta-btn w-full">
+                        Join Us <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+
+                <!-- Yearly Plan -->
+                <div class="card pricing-card p-8 reveal from-right delay-3">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 style="font-weight:900;font-size:1.18rem;color:#123b48;">Yearly Plan</h3>
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-900 text-white">365 Days</span>
+                    </div>
+                    <div style="font-size:2.4rem;font-weight:900;color:#123b48;margin-bottom:16px;">₹19,999</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.92rem;color:#607d87;border-top:1px solid #d8e9ec;padding-top:18px;margin-bottom:24px;">
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Up to 3 Research Trade Setups Daily</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>All Index Coverage (Nifty, BankNifty, Sensex)</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Expiry Strategy Planning</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Volatility-Based Opportunities</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Live Market Observation</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Priority Dedicated Support</li>
+                        <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Trading Psychology Insights</li>
+                    </ul>
+                    
+                    <a href="https://www.earlycaves.com/tg/6a7d85bbbce9a96e6803e20f" target="_blank" class="cta-btn w-full">
+                        Join Us <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="text-center mb-14 reveal">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#1997a6;margin-bottom:8px;">About Us</div>
+                <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;color:#123b48;">Master Index Trading with IndexNeeti</h2>
+                <p style="color:#6c8992;margin-top:12px;max-width:760px;margin-left:auto;margin-right:auto;font-size:0.98rem;">
+                    Indices move faster than stocks, but risk is higher too. IndexNeeti breaks down Nifty, Bank Nifty, and Sensex into simple, actionable setups every trading day.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="card p-8 reveal from-left">
+                    <h3 style="font-weight:900;font-size:1.15rem;color:#123b48;margin-bottom:16px;">Built by traders with 15+ years in Indian markets</h3>
+                    <p style="font-size:0.96rem;color:#607d87;line-height:1.85;margin-bottom:18px;">
+                        We focus on three things: structure, risk, and psychology. That means clearer levels, better stop-loss thinking, and more discipline when volatility expands.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="mini-card border border-slate-200 rounded-2xl p-5">
+                            <div class="icon-box mb-3" style="background:#e9f6f7;color:#126479;"><i class="fa-solid fa-draw-polygon"></i></div>
+                            <h4 style="font-weight:800;color:#123b48;margin-bottom:6px;">Structure</h4>
+                            <p style="font-size:0.88rem;color:#6c8992;">Clear levels and zones for entries and exits.</p>
+                        </div>
+                        <div class="mini-card border border-slate-200 rounded-2xl p-5">
+                            <div class="icon-box mb-3" style="background:#e4f6f7;color:#1997a6;"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h4 style="font-weight:800;color:#123b48;margin-bottom:6px;">Risk</h4>
+                            <p style="font-size:0.88rem;color:#6c8992;">Sizing and SL logic so one trade does not hurt badly.</p>
+                        </div>
+                        <div class="mini-card border border-slate-200 rounded-2xl p-5">
+                            <div class="icon-box mb-3" style="background:#fff0df;color:#dc8763;"><i class="fa-solid fa-brain"></i></div>
+                            <h4 style="font-weight:800;color:#123b48;margin-bottom:6px;">Psychology</h4>
+                            <p style="font-size:0.88rem;color:#6c8992;">Stay disciplined when the market becomes emotional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-8 reveal from-right">
+                    <h3 style="font-weight:900;font-size:1.15rem;color:#123b48;margin-bottom:16px;">SEBI Registered Research Analyst Details</h3>
+                    <div class="space-y-3 text-[0.95rem] text-slate-600">
+                        <p><span class="font-extrabold text-slate-900">Registered Name:</span> Amit Kori</p>
+                        <p><span class="font-extrabold text-slate-900">Type of registration:</span> Individual</p>
+                        <p><span class="font-extrabold text-slate-900">Registration No.:</span> INH000016533</p>
+                        <p><span class="font-extrabold text-slate-900">Validity:</span> Nov 22, 2027</p>
+                        <p><span class="font-extrabold text-slate-900">Nearest SEBI Office Address:</span> SEBI Bhavan BKC, Plot No.C4-A, ‘G’ Block Bandra-Kurla Complex, Bandra (East), Mumbai – 400051, Maharashtra</p>
+                    </div>
+
+                    <div class="mt-6 rounded-2xl border border-emerald-100 bg-emerald-50 px-5 py-4">
+                        <p style="font-size:0.92rem;color:#126479;line-height:1.8;">
+                            This is not tips. This is education + real-time market context.
+                        </p>
+                    </div>
+
+                    <div class="mt-6">
+                        <a href="https://www.earlycaves.com/tg/6a7d85bbbce9a96e6803e20f" target="_blank" class="cta-btn">Join Us</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="blog" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card mini-card p-8 reveal from-left">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-sky-50 text-xs font-extrabold text-sky-700 px-4 py-2 mb-5 border border-sky-100">
+                        <i class="fa-solid fa-newspaper"></i>
+                        Blog
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.15rem;color:#123b48;margin-bottom:10px;">Market Learning Notes</h3>
+                    <p style="font-size:0.95rem;color:#6c8992;line-height:1.8;">
+                        Use this area for blog articles on market structure, momentum, support/resistance, trading psychology, and practical index education.
+                    </p>
+                </div>
+
+                <div id="research" class="card mini-card p-8 reveal from-right">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-violet-50 text-xs font-extrabold text-violet-700 px-4 py-2 mb-5 border border-violet-100">
+                        <i class="fa-solid fa-file-lines"></i>
+                        Research Report
+                    </div>
+                    <h3 style="font-weight:900;font-size:1.15rem;color:#123b48;margin-bottom:10px;">Research & Review Archive</h3>
+                    <p style="font-size:0.95rem;color:#6c8992;line-height:1.8;">
+                        Use this section for weekly research reports, setup reviews, market observations, and webinar recap material.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 section-alt">
+        <div class="max-w-5xl mx-auto px-5 md:px-6">
+            <div class="text-center mb-14 reveal">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#1997a6;margin-bottom:8px;">FAQs</div>
+                <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;color:#123b48;">Frequently Asked Questions</h2>
+                <p style="color:#6c8992;margin-top:12px;font-size:0.98rem;max-width:680px;margin-left:auto;margin-right:auto;">
+                    A few clear answers so users understand what IndexNeeti is and what it is not.
+                </p>
+            </div>
+
+            <div class="space-y-5">
+                <details class="faq-item reveal">
+                    <summary>Is this a tips channel?</summary>
+                    <div class="faq-body">
+                        No. IndexNeeti is built around education, real-time context, structure, and disciplined market interpretation rather than random tips or guaranteed calls.
+                    </div>
+                </details>
+
+                <details class="faq-item reveal delay-1">
+                    <summary>Which indices do you cover?</summary>
+                    <div class="faq-body">
+                        We primarily focus on Nifty 50, Bank Nifty, and Sensex with practical daily context, setup levels, and volatility-aware planning.
+                    </div>
+                </details>
+
+                <details class="faq-item reveal delay-2">
+                    <summary>Who should join IndexNeeti?</summary>
+                    <div class="faq-body">
+                        Active index traders, swing traders, beginners who want process-led learning, and traders curious about systematic and backtested index strategies.
+                    </div>
+                </details>
+
+                <details class="faq-item reveal delay-3">
+                    <summary>Will I get daily setups?</summary>
+                    <div class="faq-body">
+                        Yes. Plans include up to 3 research trade setups daily along with market brief notes, observation, and review-oriented communication.
+                    </div>
+                </details>
+
+                <details class="faq-item reveal delay-4">
+                    <summary>Do you cover hedging and risk management?</summary>
+                    <div class="faq-body">
+                        Yes. Hedging ideas, volatility-based opportunities, position sizing logic, and stop-loss discipline are a core part of the service.
+                    </div>
+                </details>
+
+                <details class="faq-item reveal delay-5">
+                    <summary>Do you also discuss algo trading and backtesting?</summary>
+                    <div class="faq-body">
+                        Yes. Weekly webinar links and deeper learning sessions can include algo trading, backtesting, and systematic trading concepts on indices.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="disclaimer" class="py-24">
+        <div class="max-w-6xl mx-auto px-5 md:px-6">
+            <div class="text-center mb-12 reveal">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.14em;color:#b91c1c;margin-bottom:8px;">Disclaimer</div>
+                <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:900;color:#123b48;">Mandatory Disclosures</h2>
+            </div>
+
+            <div class="card p-8 md:p-10 reveal">
+                <div class="space-y-5 text-[0.96rem] text-slate-600 leading-8">
+                    <p><strong>*Disclaimer:</strong> “Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.”</p>
+
+                    <p><strong>*Disclaimer:</strong> For security/securities displayed in the website and in the advertisement – “The securities quoted (If any) on our website or in any of our advertisement are for illustration only and are not recommendatory.”</p>
+
+                    <p><strong>*Standard warning:</strong> “Investment in securities market are subject to market risks. Read all the related documents carefully before investing.”</p>
+
+                    <p><strong>*Mandatory notice:</strong> “Clients shall be requested to go through Do’s and Don’ts while dealing with RA as specified in SEBI master circular no. SEBI/HO/MIRSD-POD- 1/P/CIR/2024/49 dated May 21, 2024 or as may be specified by SEBI from time to time.”</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popup Modal Form added exactly as requested -->
+    <div id="joinModal" class="fixed inset-0 z-[100] flex items-center justify-center hidden" style="background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-5 relative shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="joinModalContent">
+            <button id="closeModalBtn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-xs font-extrabold text-emerald-800 px-4 py-2 mb-4 border border-emerald-100">
+                <i class="fa-solid fa-lock"></i> Secure Step
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">Almost there!</h3>
+            <p class="text-slate-500 text-sm mb-6">Enter your name and mobile number to proceed to the existing IndexNeeti payment flow.</p>
+            <form id="joinForm" class="space-y-4">
+                <div>
+                    <label for="joinName" class="block text-sm font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="joinName" required class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-900" placeholder="Enter your full name">
+                </div>
+                <div>
+                    <label for="joinPhone" class="block text-sm font-bold text-slate-700 mb-1">Mobile Number</label>
+                    <input type="tel" id="joinPhone" required pattern="[0-9]{10,15}" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 outline-none transition-all text-slate-900" placeholder="Enter your mobile number">
+                </div>
+                <button type="submit" id="joinSubmitBtn" class="w-full bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 mt-4 shadow-lg shadow-emerald-600/30">
+                    Proceed to Payment <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    </main>
+
+    <footer id="contact" class="bg-white pt-16 pb-8 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-5 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <!-- Clickable Logo -->
+                    <a href="#home" target="_self" class="footer-brand-badge">
+                        <img
+                            src="/logo.png"
+                            alt="Sarvneeti"
+                            class="h-12 w-auto mb-5"
+                        />
+                    </a>
+                    <p style="font-size:13px;color:#6c8992;line-height:1.8;">
+                        IndexNeeti by Sarvneeti. Structured index-market research, practical learning and disciplined risk awareness.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 style="font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#123b48;margin-bottom:14px;">Contact Us</h3>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13px;color:#6c8992;">
+                        <li><i class="fa-solid fa-phone" style="color:#1997a6;margin-right:8px;width:14px;"></i>+91 91379 32216</li>
+                        <li><i class="fa-solid fa-envelope" style="color:#1997a6;margin-right:8px;width:14px;"></i>support@indexneeti.com</li>
+                        <li><i class="fa-solid fa-paper-plane" style="color:#1997a6;margin-right:8px;width:14px;"></i>Telegram community access after joining</li>
+                        <li><i class="fa-solid fa-clock" style="color:#1997a6;margin-right:8px;width:14px;"></i>Mon to Sat, 9:00AM to 6:00PM</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#123b48;margin-bottom:14px;">Legal & Policy</h3>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                        <li><a class="footer-link" href="/legal/disclaimer.html" target="_self" rel="noopener noreferrer">Disclaimer</a></li>
+                        <li><a class="footer-link" href="/legal/disclosure.pdf" target="_blank" rel="noopener noreferrer">Disclosure</a></li>
+                        <li><a class="footer-link" href="/legal/terms-and-conditions.html" target="_self" rel="noopener noreferrer">Terms & Condition</a></li>
+                        <li><a class="footer-link" href="/legal/privacy-policy.html" target="_self" rel="noopener noreferrer">Privacy Policy</a></li>
+                        <li><a class="footer-link" href="/legal/grievance-redressal.html" target="_self" rel="noopener noreferrer">Grievance Redressal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 style="font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#123b48;margin-bottom:14px;">More Links</h3>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                        <li><a class="footer-link" href="/contact" target="_self" rel="noopener noreferrer">Contact Us</a></li>
+                        <li><a class="footer-link" href="/legal/complaints.html" target="_self" rel="noopener noreferrer">Complaints</a></li>
+                        <li><a class="footer-link" href="/legal/investor-charter.pdf" target="_blank" rel="noopener noreferrer">Investor Charter</a></li>
+                        <li><a class="footer-link" href="#about" target="_self">About Us</a></li>
+                        <li><a class="footer-link" href="#blog" target="_self" rel="noopener noreferrer">Blog</a></li>
+                        <li><a class="footer-link" href="#research" target="_self" rel="noopener noreferrer">Research Report</a></li>
+                        <li><a class="footer-link" href="#faq" target="_self">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reg-legal" style="background:#f6fbfc;border:1px solid #d8e9ec;border-radius:16px;padding:20px 22px;margin-bottom:26px;font-size:11px;color:#6c8992;line-height:1.8;display:flex;flex-direction:column;gap:10px;">
+                <p><strong>*Disclaimer:</strong> “Registration granted by SEBI and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.”</p>
+                <p><strong>*Disclaimer:</strong> For security/securities displayed in the website and in the advertisement – “The securities quoted (If any) on our website or in any of our advertisement are for illustration only and are not recommendatory.”</p>
+                <p><strong>*Standard warning:</strong> “Investment in securities market are subject to market risks. Read all the related documents carefully before investing.”</p>
+                <p><strong>*Mandatory notice:</strong> “Clients shall be requested to go through Do’s and Don’ts while dealing with RA as specified in SEBI master circular no. SEBI/HO/MIRSD-POD- 1/P/CIR/2024/49 dated May 21, 2024 or as may be specified by SEBI from time to time.”</p>
+
+                <div style="border-top:1px solid #d8e9ec;padding-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+                    <div>
+                        <p style="font-weight:800;color:#123b48;margin-bottom:4px;">SEBI Registered Research Analyst Details:</p>
+                        <p>Registered Name: Amit Kori</p>
+                        <p>Type of registration: Individual</p>
+                        <p>Registration No.: INH000016533</p>
+                        <p>Validity: Nov 22, 2027</p>
+                    </div>
+                    <div>
+                        <p style="font-weight:800;color:#123b48;margin-bottom:4px;">Nearest SEBI Office Address:</p>
+                        <p>SEBI Bhavan BKC, Plot No.C4-A, ‘G’ Block Bandra-Kurla Complex, Bandra (East), Mumbai – 400051, Maharashtra</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size:12px;color:#607d87;border-top:1px solid #e9f5f6;padding-top:20px;">
+                © <span id="copyrightYear">2026</span> IndexNeeti by Sarvneeti. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuToggle?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = menuToggle.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.className = 'fa-solid fa-xmark text-lg';
+            } else {
+                icon.className = 'fa-solid fa-bars text-lg';
+            }
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                const icon = menuToggle.querySelector('i');
+                icon.className = 'fa-solid fa-bars text-lg';
+            });
+        });
+
+        const chatMessages = document.getElementById('chatMessages');
+        const chatBody = document.getElementById('chatBody');
+
+        const marketScenarios = [
+            {
+                title: 'Daily Brief',
+                head: 'Nifty, Bank Nifty & Sensex map ready',
+                detail: 'Key levels marked. Focus on reaction zones, not random entries.',
+                badge: 'Opening plan shared',
+                time: '09:08 AM',
+                liveTitle: 'Live Setup',
+                liveText: 'Wait for candle confirmation near the marked structure before entering.',
+                liveBadge: 'Process over impulse',
+                liveTime: '10:12 AM',
+                riskTitle: 'Risk Note',
+                riskText: 'Keep size controlled. If VIX expands, prefer defined-risk execution over oversized positions.',
+                riskBadge: 'Risk managed',
+                riskTime: '11:04 AM',
+                summaryTitle: 'End of Day',
+                summaryText: 'Review what respected structure, what failed, and what to carry into tomorrow.',
+                summaryTime: '03:38 PM'
+            },
+            {
+                title: 'Daily Brief',
+                head: 'Bank Nifty can move fast today',
+                detail: 'Let price come into your zone first. No chase, no FOMO, no blind expiry entries.',
+                badge: 'Volatility watch',
+                time: '09:15 AM',
+                liveTitle: 'Live Setup',
+                liveText: 'Momentum is building, but entry only after confirmation and stop-loss placement.',
+                liveBadge: 'Discipline first',
+                liveTime: '10:27 AM',
+                riskTitle: 'Hedge Idea',
+                riskText: 'On high VIX days, protect capital first. Hedging is part of the plan, not an afterthought.',
+                riskBadge: 'Capital protection',
+                riskTime: '11:42 AM',
+                summaryTitle: 'End of Day',
+                summaryText: 'Some days are for trading, some are for observing. Good process matters more than trade count.',
+                summaryTime: '03:31 PM'
+            },
+            {
+                title: 'Daily Brief',
+                head: 'Sensex sentiment check shared',
+                detail: 'Broader sentiment is useful, but execution still depends on structure, timing, and risk.',
+                badge: 'Market context',
+                time: '09:05 AM',
+                liveTitle: 'Live Setup',
+                liveText: 'Support-resistance reaction is clearer now. Let the market confirm before participation.',
+                liveBadge: 'Setup forming',
+                liveTime: '10:18 AM',
+                riskTitle: 'Psychology Note',
+                riskText: 'Do not let one fast candle change your full-day bias. Follow the plan and stay objective.',
+                riskBadge: 'Mindset stable',
+                riskTime: '12:06 PM',
+                summaryTitle: 'End of Day',
+                summaryText: 'What worked, what did not, and why tomorrow needs a fresh read—not emotional carryover.',
+                summaryTime: '03:35 PM'
+            }
+        ];
+
+        let scenarioIndex = 0;
+        let isAnimating = false;
+
+        function getScenario() {
+            const item = marketScenarios[scenarioIndex % marketScenarios.length];
+            scenarioIndex++;
+            return item;
+        }
+
+        function createTypingBubble() {
+            const div = document.createElement('div');
+            div.className = 'typing-bubble';
+            div.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            return div;
+        }
+
+        function createBriefMsg(sc) {
+            const div = document.createElement('div');
+            div.className = 'msg msg-in';
+            div.innerHTML = `
+                <div style="display:flex;align-items:center;gap:5px;margin-bottom:7px;font-size:10px;font-weight:800;color:#1997a6;text-transform:uppercase;letter-spacing:0.06em;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> ${sc.title}
+                </div>
+                <div style="font-weight:900;font-size:14px;color:#123b48;margin-bottom:8px;">${sc.head}</div>
+                <p style="font-size:12.5px;color:#607d87;line-height:1.55;">${sc.detail}</p>
+                <div class="trade-badge badge-live"><i class="fa-solid fa-clock"></i> ${sc.badge}</div>
+                <div class="msg-time">${sc.time} <i class="fa-solid fa-check-double" style="color:#96d5d9;font-size:9px;"></i></div>
+            `;
+            return div;
+        }
+
+        function createLiveMsg(sc) {
+            const div = document.createElement('div');
+            div.className = 'msg msg-out';
+            div.innerHTML = `
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <span style="width:22px;height:22px;border-radius:50%;background:#1997a6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;flex-shrink:0;">
+                        <i class="fa-solid fa-bell"></i>
+                    </span>
+                    <span style="font-weight:900;font-size:13px;color:#126479;">${sc.liveTitle}</span>
+                </div>
+                <p style="font-size:12.5px;color:#375d69;line-height:1.55;">${sc.liveText}</p>
+                <div class="trade-badge badge-note"><i class="fa-solid fa-circle-check"></i> ${sc.liveBadge}</div>
+                <div class="msg-time">${sc.liveTime} <i class="fa-solid fa-check-double" style="color:#1997a6;font-size:9px;"></i></div>
+            `;
+            return div;
+        }
+
+        function createRiskMsg(sc) {
+            const div = document.createElement('div');
+            div.className = 'msg msg-in';
+            div.innerHTML = `
+                <div style="display:flex;align-items:center;gap:5px;margin-bottom:6px;font-size:10px;font-weight:800;color:#dc8763;text-transform:uppercase;letter-spacing:0.06em;">
+                    <i class="fa-solid fa-shield-halved"></i> ${sc.riskTitle}
+                </div>
+                <p style="font-size:12.5px;color:#375d69;line-height:1.6;">${sc.riskText}</p>
+                <div class="trade-badge badge-risk"><i class="fa-solid fa-scale-balanced"></i> ${sc.riskBadge}</div>
+                <div class="msg-time">${sc.riskTime} <i class="fa-solid fa-check-double" style="color:#96d5d9;font-size:9px;"></i></div>
+            `;
+            return div;
+        }
+
+        function createSummaryMsg(sc) {
+            const div = document.createElement('div');
+            div.className = 'msg msg-out';
+            div.innerHTML = `
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <span style="width:22px;height:22px;border-radius:50%;background:#126479;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;flex-shrink:0;">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </span>
+                    <span style="font-weight:900;font-size:13px;color:#126479;">${sc.summaryTitle}</span>
+                </div>
+                <p style="font-size:12.5px;color:#375d69;line-height:1.6;">${sc.summaryText}</p>
+                <div class="msg-time">${sc.summaryTime} <i class="fa-solid fa-check-double" style="color:#1997a6;font-size:9px;"></i></div>
+            `;
+            return div;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function appendAndShow(el) {
+            chatMessages.appendChild(el);
+            void el.offsetWidth;
+            el.classList.add('visible');
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function removeOldMessages() {
+            const msgs = chatMessages.querySelectorAll('.msg, .typing-bubble');
+            if (msgs.length > 6) {
+                const toRemove = msgs.length - 6;
+                for (let i = 0; i < toRemove; i++) {
+                    const el = msgs[i];
+                    el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(-18px)';
+                    setTimeout(() => el.remove(), 450);
+                }
+            }
+        }
+
+        async function runChatCycle() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const sc = getScenario();
+
+            const typing1 = createTypingBubble();
+            chatMessages.appendChild(typing1);
+            void typing1.offsetWidth;
+            typing1.classList.add('visible');
+            chatBody.scrollTop = chatBody.scrollHeight;
+            await sleep(1400);
+            typing1.style.opacity = '0';
+            await sleep(250);
+            typing1.remove();
+
+            appendAndShow(createBriefMsg(sc));
+            removeOldMessages();
+            await sleep(2800);
+
+            const typing2 = createTypingBubble();
+            chatMessages.appendChild(typing2);
+            void typing2.offsetWidth;
+            typing2.classList.add('visible');
+            chatBody.scrollTop = chatBody.scrollHeight;
+            await sleep(1200);
+            typing2.style.opacity = '0';
+            await sleep(250);
+            typing2.remove();
+
+            appendAndShow(createLiveMsg(sc));
+            removeOldMessages();
+            await sleep(2600);
+
+            const typing3 = createTypingBubble();
+            chatMessages.appendChild(typing3);
+            void typing3.offsetWidth;
+            typing3.classList.add('visible');
+            chatBody.scrollTop = chatBody.scrollHeight;
+            await sleep(1200);
+            typing3.style.opacity = '0';
+            await sleep(250);
+            typing3.remove();
+
+            appendAndShow(createRiskMsg(sc));
+            removeOldMessages();
+            await sleep(2500);
+
+            appendAndShow(createSummaryMsg(sc));
+            removeOldMessages();
+            await sleep(2600);
+
+            isAnimating = false;
+            runChatCycle();
+        }
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const sample = marketScenarios[0];
+            appendAndShow(createBriefMsg(sample));
+            appendAndShow(createRiskMsg(sample));
+        } else {
+            setTimeout(runChatCycle, 900);
+        }
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+
+        // --- JOIN US POPUP FORM LOGIC ADDED HERE ---
+        const joinModal = document.getElementById('joinModal');
+        const joinModalContent = document.getElementById('joinModalContent');
+        const joinForm = document.getElementById('joinForm');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const joinSubmitBtn = document.getElementById('joinSubmitBtn');
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbyila3EuUfCRsbtDI3wygRsZ7zl4WjfRmD62270v2NEite0S6OtgVJfVjaNd9qT4rN-/exec";
+        let targetPaymentUrl = "";
+
+        // Intercept clicks on any payment gateway link
+        document.querySelectorAll('a[href="https://www.earlycaves.com/tg/6a7d85bbbce9a96e6803e20f"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                targetPaymentUrl = this.getAttribute('href');
+                joinModal.classList.remove('hidden');
+                
+                // Small delay to trigger the CSS transition beautifully
+                setTimeout(() => {
+                    joinModalContent.classList.remove('scale-95', 'opacity-0');
+                    joinModalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            });
+        });
+
+        function closeJoinModal() {
+            joinModalContent.classList.remove('scale-100', 'opacity-100');
+            joinModalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                joinModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close on X button
+        closeModalBtn.addEventListener('click', closeJoinModal);
+
+        // Close when clicking outside the modal box
+        joinModal.addEventListener('click', function(e) {
+            if (e.target === joinModal) {
+                closeJoinModal();
+            }
+        });
+
+        // Handle Form Submission
+        joinForm.addEventListener('submit', function(e) { // Removed 'async'
+            e.preventDefault();
+            
+            const name = document.getElementById('joinName').value.trim();
+            const phone = document.getElementById('joinPhone').value.trim();
+            
+            if (!name || !phone) return;
+
+            // Change button state to processing
+            const originalBtnHtml = joinSubmitBtn.innerHTML;
+            joinSubmitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Redirecting...';
+            joinSubmitBtn.disabled = true;
+
+            // Prepare data for Google Sheets
+            const formData = {
+                name: name,
+                email: "Not Provided (Pricing Popup)",
+                contact: phone,
+                message: "User clicked Join Us to proceed to payment."
+            };
+
+            // Fire the request in the background WITHOUT waiting for the server to reply.
+            // "keepalive: true" ensures the browser finishes sending the data even while we change pages.
+            fetch(SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                keepalive: true,
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(formData)
+            }).catch(error => {
+                console.error("Sheet submission error:", error);
+            });
+
+            // Redirect user to the payment link in the SAME tab almost immediately (300ms delay for UI feel)
+            setTimeout(() => {
+                window.location.href = targetPaymentUrl;
+
+                // Reset the form in the background in case they hit the 'back' button later
+                setTimeout(() => {
+                    joinSubmitBtn.innerHTML = originalBtnHtml;
+                    joinSubmitBtn.disabled = false;
+                    joinForm.reset();
+                    closeJoinModal();
+                }, 800);
+            }, 300);
+        });
+        
+    </script>
+
+</body>
+</html>
