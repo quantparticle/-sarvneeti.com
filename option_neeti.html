@@ -848,7 +848,7 @@ summary:focus-visible {
 }
 
 /* =====================================
-   FOUR PRICING CARDS
+   TWO ANNUAL PRICING CARDS
 ===================================== */
 
 .pricing {
@@ -867,8 +867,10 @@ summary:focus-visible {
 
 .plans-grid {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  max-width:1040px;
+  margin:0 auto;
+  gap:22px;
   align-items:stretch;
 }
 
@@ -887,25 +889,12 @@ summary:focus-visible {
   isolation:isolate;
 }
 
-/* Popular card */
+/* Institutional annual plan */
 
 .plans-grid .motion-slot:nth-child(2) .plan-card {
   background:#dcf4f2;
   border-color:#83cac8;
   box-shadow:0 15px 35px rgba(34,151,160,.11);
-}
-
-/* Premium card */
-
-.plans-grid .motion-slot:nth-child(3) .plan-card {
-  background:#fff;
-}
-
-/* Elite card */
-
-.plans-grid .motion-slot:nth-child(4) .plan-card {
-  background:#e9f4fc;
-  border-color:#b6d6e6;
 }
 
 .plan-label {
@@ -947,6 +936,7 @@ summary:focus-visible {
 }
 
 .plan-price strong {
+  overflow-wrap:anywhere;
   color:var(--navy);
   font-size:clamp(27px,2.4vw,37px);
   font-weight:850;
@@ -1921,7 +1911,7 @@ summary:focus-visible {
 </section>
 
 <!-- =====================================
-   PRICING: FOUR NEW PLANS
+   PRICING: TWO ANNUAL OPTIONNEETI PLANS
 ===================================== -->
 
 <section class="section pricing" id="plans">
@@ -1931,203 +1921,104 @@ summary:focus-visible {
       <div>
         <span class="eyebrow">01 / OPTIONNEETI PLANS</span>
         <h2>
-          Find your <span class="brand-glow">OptionNeeti</span><br>
-          <span class="accent">research plan.</span>
+          Choose your <span class="brand-glow">OptionNeeti</span><br>
+          <span class="accent">annual research plan.</span>
         </h2>
       </div>
 
       <p>
-        OptionNeeti offers four ways to access structured
-        index-options research. Compare the depth of analysis,
-        communication and subscription duration that fit
-        your own research needs.
+        Two annual OptionNeeti research subscriptions:
+        Basic Plan for active traders and Institutional Client
+        for institutional research desks. Review the coverage,
+        risk level and onboarding terms before subscribing.
       </p>
     </div>
 
     <div class="plans-grid">
 
-      <!-- =========================
-           PLAN 1 - ESSENTIAL
-      ========================= -->
-
+      <!-- PLAN 1: BASIC -->
       <div class="motion-slot">
-
         <article class="plan-card motion-card">
 
-          <span class="plan-label">
-            OPTIONNEETI / 01
-          </span>
-
-          <h3>Essential<span>.</span></h3>
+          <span class="plan-label">OPTIONNEETI / 01</span>
+          <h3>Basic <span>Plan.</span></h3>
 
           <div class="plan-price">
-            <strong>₹12,500</strong>
-            <small>/ Monthly</small>
+            <strong>₹1,77,000</strong>
+            <small>/ Yearly · Including GST</small>
           </div>
 
           <p class="plan-for">
-            Start with OptionNeeti’s core index-options research.
+            For active traders. Billed annually.
           </p>
 
-          <ul>
-            <li>OptionNeeti short-term index-options research</li>
-            <li>Setup thesis, key levels and basic support</li>
-            <li>Research via email / WhatsApp as applicable</li>
-            <li>Potential targets, stop-loss and risk levels</li>
+          <ul aria-label="Basic Plan features">
+            <li>2 to 3 research alerts per day through the mobile app or web portal</li>
+            <li>1 to 2 Bank Nifty / Nifty options research alerts per day</li>
+            <li>1 to 2 FINNIFTY research alerts every week</li>
+            <li>Special research alerts on every applicable weekly expiry</li>
+            <li>Well-researched targets and stop-loss levels with every research alert</li>
           </ul>
 
           <div class="plan-risk">
             <span>Risk level</span>
-            <b>HIGH RISK</b>
+            <b>MEDIUM TO HIGH</b>
           </div>
 
           <a href="/contact" class="btn-outline">
-            GET STARTED ↗
+            ENQUIRE ABOUT BASIC ↗
           </a>
-
         </article>
-
       </div>
 
-      <!-- =========================
-           PLAN 2 - MOMENTUM
-      ========================= -->
-
+      <!-- PLAN 2: INSTITUTIONAL CLIENT -->
       <div class="motion-slot">
-
         <article class="plan-card motion-card">
 
-          <span class="plan-badge">
-            MOST POPULAR
-          </span>
-
-          <span class="plan-label">
-            OPTIONNEETI / 02
-          </span>
-
-          <h3>Momentum<span>.</span></h3>
+          <span class="plan-badge">INSTITUTIONAL</span>
+          <span class="plan-label">OPTIONNEETI / 02</span>
+          <h3>Institutional <span>Client.</span></h3>
 
           <div class="plan-price">
-            <strong>₹37,500</strong>
-            <small>/ Quarterly</small>
-          </div>
-
-          <p class="plan-for">
-            Go deeper into market moves with OptionNeeti.
-          </p>
-
-          <ul>
-            <li>1–2 analyses per qualifying market movement</li>
-            <li>In-depth OptionNeeti research rationale</li>
-            <li>Market-context updates and plan support</li>
-            <li>Potential targets, stop-loss and risk levels</li>
-          </ul>
-
-          <div class="plan-risk">
-            <span>Risk level</span>
-            <b>HIGH RISK</b>
-          </div>
-
-          <a href="/contact" class="btn-primary">
-            CHOOSE MOMENTUM ↗
-          </a>
-
-        </article>
-
-      </div>
-
-      <!-- =========================
-           PLAN 3 - PRIME
-      ========================= -->
-
-      <div class="motion-slot">
-
-        <article class="plan-card motion-card">
-
-          <span class="plan-label">
-            OPTIONNEETI / 03
-          </span>
-
-          <h3>Prime<span>.</span></h3>
-
-          <div class="plan-price">
-            <strong>₹75,000</strong>
-            <small>/ Half-Yearly</small>
-          </div>
-
-          <p class="plan-for">
-            Advanced OptionNeeti research for active traders.
-          </p>
-
-          <ul>
-            <li>2–3 analyses per qualifying market movement</li>
-            <li>In-depth OptionNeeti research rationale</li>
-            <li>Market-context updates and plan support</li>
-            <li>Potential targets, stop-loss and risk levels</li>
-          </ul>
-
-          <div class="plan-risk">
-            <span>Risk level</span>
-            <b>HIGH RISK</b>
-          </div>
-
-          <a href="/contact" class="btn-outline">
-            GET STARTED ↗
-          </a>
-
-        </article>
-
-      </div>
-
-      <!-- =========================
-           PLAN 4 - ELITE
-      ========================= -->
-
-      <div class="motion-slot">
-
-        <article class="plan-card motion-card">
-
-          <span class="plan-label">
-            OPTIONNEETI / 04
-          </span>
-
-          <h3>Elite<span>.</span></h3>
-
-          <div class="plan-price">
-            <strong>₹1,51,000</strong>
+            <strong>₹50,00,000</strong>
             <small>/ Yearly</small>
           </div>
 
           <p class="plan-for">
-            Longer-term access to the OptionNeeti research experience.
+            Full desk coverage with BTST alerts and live market support.
+            Billed annually.
           </p>
 
-          <ul>
-            <li>Up to 3 analyses per qualifying movement</li>
-            <li>Dedicated research support under your plan</li>
-            <li>Market-context updates and plan support</li>
-            <li>Potential targets, stop-loss and risk levels</li>
+          <ul aria-label="Institutional Client plan features">
+            <li>2 to 3 research alerts per day through the mobile app or web portal</li>
+            <li>1 to 2 Bank Nifty / Nifty options research alerts per day</li>
+            <li>1 to 2 FINNIFTY research alerts every week</li>
+            <li>Special research alerts on every applicable weekly expiry</li>
+            <li>Well-researched targets and stop-loss levels with every research alert</li>
+            <li>BTST trade research alerts</li>
+            <li>Live market customer support for all members under the plan</li>
           </ul>
 
           <div class="plan-risk">
             <span>Risk level</span>
-            <b>HIGH RISK</b>
+            <b>HIGH TO VERY HIGH</b>
           </div>
 
-          <a href="/contact" class="btn-outline">
-            GET STARTED ↗
+          <a href="/contact" class="btn-primary">
+            ENQUIRE ABOUT INSTITUTIONAL ↗
           </a>
-
         </article>
-
       </div>
 
     </div>
 
     <p class="plan-note reveal">
-      OptionNeeti provides research, not a trading account or assured outcome.
-      The number of qualifying setups depends on market conditions. Fees shown
-      exclude applicable statutory charges; onboarding terms apply.
+      <strong>Basic Plan:</strong> ₹1,77,000 annually, including GST.
+      <strong>Institutional Client:</strong> ₹50,00,000 annually;
+      confirm applicable GST and billing terms in the client agreement.
+      Research alert frequency, expiry schedules and support are subject to
+      market calendars and agreed service terms. Research does not guarantee
+      trading outcomes. Applicable SEBI/RAASB fee rules and client eligibility apply.
     </p>
 
   </div>
@@ -2503,19 +2394,21 @@ summary:focus-visible {
       <details>
         <summary>How often does OptionNeeti share setups?</summary>
         <p>
-          The frequency depends on your OptionNeeti plan and
-          whether suitable market conditions occur.
-          A quoted maximum is not a promise that a
-          qualifying setup will appear every day.
+          Both annual plans list 2 to 3 research alerts per day
+          through the mobile app or web portal, plus the listed
+          index-specific and expiry research coverage. Delivery
+          follows market trading days, applicable exchange expiry
+          schedules and the agreed subscription terms.
         </p>
       </details>
 
       <details>
         <summary>Where will I get OptionNeeti updates?</summary>
         <p>
-          OptionNeeti research may be sent through email,
-          WhatsApp or the applicable research channel,
-          depending on your plan and completed onboarding.
+          The Basic and Institutional Client plans specify
+          research alerts through the mobile app or web portal,
+          subject to completed onboarding and the applicable
+          subscription terms.
         </p>
       </details>
 
@@ -2549,9 +2442,11 @@ summary:focus-visible {
       <details>
         <summary>Are OptionNeeti plan prices inclusive of tax?</summary>
         <p>
-          Displayed OptionNeeti prices exclude applicable
-          statutory charges. Check the agreement for
-          final fees, payment schedule and refund conditions.
+          The Basic Plan is ₹1,77,000 per year including GST.
+          The Institutional Client plan is ₹50,00,000 per year;
+          confirm whether applicable GST is included in the
+          negotiated invoice and client agreement. Payment
+          collection and refunds are subject to applicable rules.
         </p>
       </details>
 
@@ -2713,10 +2608,11 @@ summary:focus-visible {
 
     <p>
       <strong>Research fees:</strong>
-      For individual and HUF clients, applicable research
-      fees are subject to the maximum annual fee per family
-      prescribed by SEBI/RAASB, currently ₹1,51,000
-      excluding statutory charges.
+      For individual and HUF clients, research fees are subject
+      to the SEBI/RAASB annual fee ceiling per family (currently
+      ₹1,51,000 excluding statutory charges). Fee terms for eligible
+      non-individual clients are governed by their negotiated
+      agreement and applicable SEBI rules.
     </p>
 
   </div>
@@ -2987,8 +2883,7 @@ summary:focus-visible {
       }
 
       if (parent.matches(".plans-grid")) {
-        columns = width > 1100 ? 4 :
-          width > 600 ? 2 : 1;
+        columns = width > 600 ? 2 : 1;
       }
 
       const column = index % columns;
